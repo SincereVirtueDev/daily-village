@@ -1,0 +1,5 @@
+@layer layout, appearance;
+@layer layout {
+:root{font-family:ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#2b4936;background:#f5f1e5;line-height:1.6}*{box-sizing:border-box}body{margin:0}main{max-width:720px;padding:24px;margin:auto;overflow-wrap:anywhere}h1,h2{line-height:1.2}h1{font-size:30px}h2{font-size:22px}button{float:right;min-height:44px;min-width:44px;border:1px solid #849873;border-radius:10px;color:#355b3d;background:#f5f1e5;font:inherit;cursor:pointer}button:focus-visible{outline:3px solid #98622e;outline-offset:3px}
+button{display:inline-grid;place-items:center;text-align:center;line-height:1.35;padding:8px}
+}

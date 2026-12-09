@@ -1,0 +1,75 @@
+@layer layout, appearance;
+/* Shared appearance must win even when Vite hoists this chunk before layout CSS. */
+@layer appearance {
+:root{
+  color-scheme:light;
+  --page-bg:#f5f1e5;--page-glow:#fcf7e5;--ink:#214735;--muted:#53664e;--green:#246347;
+  --cream:#fffdf6;--surface-soft:#faf8ed;--surface-raised:#fffdf9;--line:#dedfce;
+  --action:#246347;--action-hover:#194c37;--on-action:#ffffff;--focus:#c77e40;
+  --hero-start:#e9efd9;--hero-end:#f9e7bf;--selected:#edf4e6;--success:#e2efdb;--success-line:#9cbb88;
+  --grass:#e2edcf;--grass-light:#e7efd8;--grass-deep:#dceacb;--grass-hover:#d2e6bb;--grass-line:#c1d4a7;
+  --pond:#d9ece6;--pond-line:#b9dacf;--path:#edddbf;--path-line:#dec8a7;--stone:#e9ebdf;--stone-line:#d6d9ca;
+  --attention:#884624;--notice:#fff9e9;--notice-line:#e5dfc9;--gold:#886122;--badge:#356c48;--danger-badge:#a95739;
+  --backdrop:#122a21b8;--shadow:#344a2915;--dock-shadow:#29443335;
+  color:var(--ink);background:var(--page-bg);
+}
+:root[data-theme="dark"]{color-scheme:dark;
+  --page-bg:#101b16;--page-glow:#233325;--ink:#e4ecdc;--muted:#b2c0a8;--green:#b3d69e;
+  --cream:#1b2b22;--surface-soft:#213329;--surface-raised:#24372a;--line:#435743;
+  --action:#346b4c;--action-hover:#407e59;--on-action:#ffffff;--focus:#edb96b;
+  --hero-start:#2c432d;--hero-end:#4a3e29;--selected:#304a30;--success:#2c482d;--success-line:#6b9458;
+  --grass:#293e2a;--grass-light:#314b2f;--grass-deep:#293e2a;--grass-hover:#3c5834;--grass-line:#617954;
+  --pond:#233f3b;--pond-line:#4e7769;--path:#5a4733;--path-line:#896a47;--stone:#394138;--stone-line:#53604f;
+  --attention:#f3b18a;--notice:#342f21;--notice-line:#655c3a;--gold:#e4bf75;--badge:#346b4c;--danger-badge:#8a472c;
+  --backdrop:#020a06cf;--shadow:#0000002b;--dock-shadow:#00000066;
+}
+/* Follow Reddit/system even before JavaScript loads or when it is unavailable. */
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;
+  --page-bg:#101b16;--page-glow:#233325;--ink:#e4ecdc;--muted:#b2c0a8;--green:#b3d69e;
+  --cream:#1b2b22;--surface-soft:#213329;--surface-raised:#24372a;--line:#435743;
+  --action:#346b4c;--action-hover:#407e59;--on-action:#ffffff;--focus:#edb96b;
+  --hero-start:#2c432d;--hero-end:#4a3e29;--selected:#304a30;--success:#2c482d;--success-line:#6b9458;
+  --grass:#293e2a;--grass-light:#314b2f;--grass-deep:#293e2a;--grass-hover:#3c5834;--grass-line:#617954;
+  --pond:#233f3b;--pond-line:#4e7769;--path:#5a4733;--path-line:#896a47;--stone:#394138;--stone-line:#53604f;
+  --attention:#f3b18a;--notice:#342f21;--notice-line:#655c3a;--gold:#e4bf75;--badge:#346b4c;--danger-badge:#8a472c;
+  --backdrop:#020a06cf;--shadow:#0000002b;--dock-shadow:#00000066;
+}}
+
+/* Shared colors for gameplay, the inline launcher and pre-game policy. */
+body{background:radial-gradient(ellipse at 80% 0,var(--page-glow) 0,transparent 38%),var(--page-bg)}
+.stats div,.card,.boardcard,dialog{background:var(--cream);border-color:var(--line);box-shadow:0 3px 12px var(--shadow)}
+.brand small,.hero small,.eyebrow,.hero-note,.hero p,.muted,.step-number,.objective-note,.board-hint,.scoring-note,.streak,footer,
+.pick small,.tile-info,.mode-tools span,.practice-dates span,.stats small,.rule-cost,.rating-preview,.rating-note,.hint,.status{color:var(--muted)}
+.quiet,.pick,.calendar-day,.practice-filter select,.appearance-control select,#policyLanguage,.language{background:var(--cream);color:var(--green);border-color:var(--line)}
+.quiet:hover:not(:disabled){background:var(--selected)}
+.primary,.play{background:var(--action);color:var(--on-action);border-color:var(--action)}
+.primary:hover:not(:disabled),.play:hover:not(:disabled){background:var(--action-hover)}
+.policy,.footer-button,#shareStatus{color:var(--green)}
+.hero{background:linear-gradient(110deg,var(--hero-start),var(--hero-end));border-color:var(--line)}
+.guide,.connection{background:var(--notice);color:var(--muted);border-color:var(--notice-line)}
+.guide b,.guide-close{color:var(--green)}
+.tag,.goal,.rules-steps li,.rules-goals,.account-stats div,.neighbor-diagram .edge,.neighbor-diagram svg,.pick-art,.rule-buildings svg{background:var(--selected);color:var(--green)}
+.goal b{color:var(--green)}
+.goal.done,.calendar-day.completed,.ranking-tabs button[aria-pressed=true],.rating-tier.earned{background:var(--success);border-color:var(--success-line);color:var(--ink)}
+.pick.active{background:var(--selected);border-color:var(--green)}
+.tile{background:var(--grass);border-color:var(--grass-line)}
+.tile.empty{background:linear-gradient(145deg,var(--grass-light),var(--grass-deep))}.tile.empty:hover{background:var(--grass-hover)}
+.tile.pond{background:var(--pond);border-color:var(--pond-line)}.tile.road{background:var(--path);border-color:var(--path-line)}.tile.rock{background:var(--stone);border-color:var(--stone-line)}
+.tile.invalid{box-shadow:inset 0 0 0 2px var(--attention)}.tile.preview-valid{outline-color:var(--green)}.tile.preview-invalid{outline-color:var(--attention)}
+.tile.preview-valid::before{background:var(--badge)}.tile.invalid::after,.tile.preview-invalid::before{background:var(--danger-badge)}
+.finish-card,.result,.rule-buildings li{background:var(--surface-soft)}
+.toolkit{background:var(--surface-raised);box-shadow:0 8px 30px var(--dock-shadow)}
+.placement-feedback #feedback,.toolkit .placement-feedback #feedback{color:var(--ink)}
+.placement-feedback #feedback[data-tone=attention],.toolkit .placement-feedback #feedback[data-tone=attention]{color:var(--attention)}
+.finish-hint{color:var(--muted)}.finish-hint.ready,.result h2{color:var(--green)}
+.rating-panel{background:var(--cream);border-color:var(--line)}.rating-tier,.neighbor-diagram i{background:var(--surface-soft);color:var(--muted)}
+.rating-tier>b,.star-rating,.result h2 span{color:var(--gold)}
+.rating-note{color:var(--muted)}#legacyRatingNote{border-color:var(--gold)}
+.neighbor-rule,.rule-buildings li,.rules-details,.placement-feedback,th,td{border-color:var(--line)}
+.rules-goals{border-color:var(--success-line)}.rules-steps b::before{color:var(--green)}
+.result textarea{background:var(--cream);color:var(--ink);border-color:var(--line)}
+.rules-start{background:var(--cream)}dialog::backdrop{background:var(--backdrop)}
+progress,.setting-row input{accent-color:var(--action)}
+button:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible,.setting-row input:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+
+}

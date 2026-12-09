@@ -1,0 +1,50 @@
+{
+  "name": "daily-village",
+  "version": "1.0.1",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.18.0"
+  },
+  "scripts": {
+    "postinstall": "node scripts/patch-dot-object-cli.mjs",
+    "preview": "node scripts/preview.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "build": "vite build",
+    "dev": "devvit playtest",
+    "login": "devvit login",
+    "upload": "devvit upload",
+    "ci": "npm test && npm run typecheck && npm run test:browser && npm run test:build",
+    "test:browser": "npm run build && playwright test",
+    "typecheck": "tsc --noEmit --module nodenext --moduleResolution nodenext --target es2022 --skipLibCheck --allowJs src/server/index.ts",
+    "test:build": "node --test tests/build/*.test.mjs",
+    "preci": "node scripts/check-node.mjs",
+    "prebuild": "node scripts/check-node.mjs",
+    "prepreview": "node scripts/check-node.mjs"
+  },
+  "dependencies": {
+    "@devvit/web": "0.15.6"
+  },
+  "devDependencies": {
+    "@devvit/start": "0.15.6",
+    "@playwright/test": "1.65.1",
+    "@types/node": "24.10.1",
+    "devvit": "0.15.6",
+    "esbuild": "0.28.2",
+    "typescript": "5.9.3",
+    "vite": "8.3.7"
+  },
+  "license": "BSD-3-Clause",
+  "overrides": {
+    "dot-object@2.1.5": {
+      "glob": "14.0.6"
+    },
+    "@devvit/cli": {
+      "isomorphic-git": "1.38.8",
+      "ws": "8.23.0"
+    },
+    "external-editor": {
+      "tmp": "0.2.7"
+    }
+  }
+}

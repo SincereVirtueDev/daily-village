@@ -1,0 +1,57 @@
+{
+  "$schema": "https://developers.reddit.com/schema/config-file.v1.json",
+  "name": "daily-village",
+  "post": {
+    "dir": "dist/client",
+    "entrypoints": {
+      "default": {
+        "entry": "index.html",
+        "height": "tall"
+      },
+      "game": {
+        "entry": "game.html"
+      },
+      "policy": {
+        "entry": "policy.html"
+      }
+    }
+  },
+  "server": {
+    "dir": "dist/server",
+    "entry": "index.cjs"
+  },
+  "permissions": {
+    "redis": true,
+    "reddit": true
+  },
+  "dev": {
+    "subreddit": "daily_village_dev"
+  },
+  "menu": {
+    "items": [
+      {
+        "label": "Create Daily Village",
+        "location": "subreddit",
+        "forUserType": "moderator",
+        "endpoint": "/internal/menu/post-create"
+      },
+      {
+        "label": "Daily Village data tools",
+        "location": "subreddit",
+        "forUserType": "moderator",
+        "endpoint": "/internal/menu/data-tools"
+      }
+    ]
+  },
+  "scripts": {
+    "build": "npm run build",
+    "dev": "vite build --watch"
+  },
+  "triggers": {
+    "onAppInstall": "/internal/triggers/install",
+    "onAppUpgrade": "/internal/triggers/install"
+  },
+  "forms": {
+    "villageMaintenance": "/internal/form/data-tools"
+  }
+}
